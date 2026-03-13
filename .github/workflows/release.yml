@@ -1,0 +1,27 @@
+name: Build and Release MCPB
+
+on:
+  release:
+    types: [created]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - run: npm ci
+
+      - name: Build .mcpb bundle
+        run: zip -r umple-diagram-generator.mcpb manifest.json package.json server/ node_modules/
+
+      - name: Upload to release
+        run: gh release upload "${{ github.event.release.tag_name }}" umple-diagram-generator.mcpb
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

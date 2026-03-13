@@ -1,0 +1,34 @@
+{
+  "manifest_version": "0.3",
+  "name": "umple-diagram-generator",
+  "display_name": "Umple UML Diagram Generator",
+  "version": "1.0.0",
+  "description": "Generate UML class diagrams and state machine diagrams from Umple code. Diagrams render inline in the Claude Desktop chatbox. No Java or Graphviz needed.",
+  "author": {
+    "name": "Elwin"
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.js"]
+    }
+  },
+  "tools": [
+    {
+      "name": "umple_generate_diagram",
+      "description": "Compile Umple code into a UML diagram (SVG)"
+    },
+    {
+      "name": "umple_validate",
+      "description": "Check Umple code for compilation errors before generating diagrams"
+    }
+  ],
+  "compatibility": {
+    "platforms": ["darwin", "win32"],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  }
+}
