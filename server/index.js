@@ -123,7 +123,7 @@ function extractInnerSvg(html) {
 
 const server = new McpServer({
   name: "umple-mcp-server",
-  version: "1.0.0",
+  version: "1.1.0",
 });
 
 const DiagramTypeEnum = z.enum([

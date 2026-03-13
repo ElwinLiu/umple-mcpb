@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "umple-diagram-generator",
   "display_name": "Umple UML Diagram Generator",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Generate UML class diagrams and state machine diagrams from Umple code. Diagrams render inline in the Claude Desktop chatbox. No Java or Graphviz needed.",
   "author": {
     "name": "Elwin"
