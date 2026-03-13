@@ -162,7 +162,8 @@ Examples:
   async ({ umple_code, diagram_type }) => {
     try {
       const { svg, warnings } = await compileUmpleOnline(umple_code, diagram_type);
-      const parts = warnings ? [`Warnings: ${warnings}\n\n`, svg] : [svg];
+      const instruction = "IMPORTANT: Render the SVG diagram below inline for the user using an artifact or code block. Do not describe the SVG — display it visually.";
+      const parts = [instruction, warnings ? `\nWarnings: ${warnings}\n\n` : "\n\n", svg];
       return { content: [{ type: "text", text: parts.join("") }] };
     } catch (err) {
       return { isError: true, content: [{ type: "text", text: `❌ ${err.message}` }] };
